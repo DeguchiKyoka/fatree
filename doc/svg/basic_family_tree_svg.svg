@@ -1,0 +1,87 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 影のフィルター -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="800" height="600" fill="#f8f9fa"/>
+  
+  <!-- タイトル -->
+  <text x="400" y="40" text-anchor="middle" fill="#333" font-size="24" font-weight="bold">家系図</text>
+  
+  <!-- 夫（左側） -->
+  <g class="person-node">
+    <circle cx="250" cy="150" r="50" fill="#2196f3" stroke="#1976d2" stroke-width="3" filter="url(#shadow)"/>
+    <text x="250" y="155" text-anchor="middle" fill="white" font-size="16" font-weight="bold">👨</text>
+    <text x="250" y="220" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">夫</text>
+    <text x="250" y="240" text-anchor="middle" fill="#666" font-size="12">田中 太郎</text>
+  </g>
+  
+  <!-- 妻（右側） -->
+  <g class="person-node">
+    <circle cx="550" cy="150" r="50" fill="#e91e63" stroke="#c2185b" stroke-width="3" filter="url(#shadow)"/>
+    <text x="550" y="155" text-anchor="middle" fill="white" font-size="16" font-weight="bold">👩</text>
+    <text x="550" y="220" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">妻</text>
+    <text x="550" y="240" text-anchor="middle" fill="#666" font-size="12">田中 花子</text>
+  </g>
+  
+  <!-- 結婚の線（夫と妻を結ぶ） -->
+  <line x1="300" y1="150" x2="500" y2="150" stroke="#d32f2f" stroke-width="4" stroke-linecap="round"/>
+  <text x="400" y="140" text-anchor="middle" fill="#d32f2f" font-size="12" font-weight="bold">結婚</text>
+  
+  <!-- 結婚線の中央から下に伸びる線 -->
+  <line x1="400" y1="150" x2="400" y2="250" stroke="#388e3c" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- 子供への分岐線（水平） -->
+  <line x1="300" y1="250" x2="500" y2="250" stroke="#388e3c" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- 第一子への線 -->
+  <line x1="300" y1="250" x2="300" y2="320" stroke="#388e3c" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- 第二子への線 -->
+  <line x1="500" y1="250" x2="500" y2="320" stroke="#388e3c" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- 第一子（男の子） -->
+  <g class="person-node">
+    <circle cx="300" cy="380" r="45" fill="#2196f3" stroke="#1976d2" stroke-width="3" filter="url(#shadow)"/>
+    <text x="300" y="385" text-anchor="middle" fill="white" font-size="16" font-weight="bold">👦</text>
+    <text x="300" y="440" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">長男</text>
+    <text x="300" y="460" text-anchor="middle" fill="#666" font-size="12">田中 一郎</text>
+  </g>
+  
+  <!-- 第二子（女の子） -->
+  <g class="person-node">
+    <circle cx="500" cy="380" r="45" fill="#e91e63" stroke="#c2185b" stroke-width="3" filter="url(#shadow)"/>
+    <text x="500" y="385" text-anchor="middle" fill="white" font-size="16" font-weight="bold">👧</text>
+    <text x="500" y="440" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">長女</text>
+    <text x="500" y="460" text-anchor="middle" fill="#666" font-size="12">田中 美咲</text>
+  </g>
+  
+  <!-- 凡例 -->
+  <g transform="translate(50, 500)">
+    <text x="0" y="0" fill="#333" font-size="14" font-weight="bold">凡例:</text>
+    
+    <!-- 結婚線の説明 -->
+    <line x1="0" y1="20" x2="30" y2="20" stroke="#d32f2f" stroke-width="4"/>
+    <text x="35" y="25" fill="#666" font-size="12">結婚</text>
+    
+    <!-- 親子線の説明 -->
+    <line x1="80" y1="20" x2="110" y2="20" stroke="#388e3c" stroke-width="3"/>
+    <text x="115" y="25" fill="#666" font-size="12">親子関係</text>
+    
+    <!-- 男性の説明 -->
+    <circle cx="200" cy="20" r="10" fill="#2196f3" stroke="#1976d2" stroke-width="2"/>
+    <text x="215" y="25" fill="#666" font-size="12">男性</text>
+    
+    <!-- 女性の説明 -->
+    <circle cx="260" cy="20" r="10" fill="#e91e63" stroke="#c2185b" stroke-width="2"/>
+    <text x="275" y="25" fill="#666" font-size="12">女性</text>
+  </g>
+  
+  <!-- 世代ラベル -->
+  <text x="30" y="150" text-anchor="middle" fill="#666" font-size="12" font-weight="bold" transform="rotate(-90, 30, 150)">第1世代</text>
+  <text x="30" y="380" text-anchor="middle" fill="#666" font-size="12" font-weight="bold" transform="rotate(-90, 30, 380)">第2世代</text>
+</svg>
